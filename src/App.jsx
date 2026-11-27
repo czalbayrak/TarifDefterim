@@ -1,12 +1,26 @@
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import SearchResults from "./pages/SearchResults";
+import RecipeDetail from "./pages/RecipeDetail";
+import Favourites from "./pages/Favourites";
+import AddRecipe from "./pages/AddRecipe";
 
 function App(){
   return(
-    <div>
-      <Navbar />
-      <h1>What should I cook today?</h1>
-      <p>Welcome to TarifDefterim</p>
-    </div>
+    <>
+    <Navbar />
+    <main>
+      <Routes>
+        <Route path="/" element={<Home/>} />
+        <Route path="/search" element={<SearchResults />} />
+        <Route path="/recipe/:id" element={<RecipeDetail />} />
+        <Route path="/favourites" element={<Favourites />} />
+        <Route path="/add" element={<AddRecipe />} />
+
+      </Routes>
+    </main>
+    </>
   );
 }
 

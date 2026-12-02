@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getRecipeById, getIngredients, getSteps } from "../api";
+import FavoriteButton from "../components/FavoriteButton";
 
 function RecipeDetail() {
   const { id } = useParams();
@@ -28,6 +29,9 @@ function RecipeDetail() {
           <span className="category">{recipe.strCategory}</span>
           <h1>{recipe.strMeal}</h1>
           <p className="muted">{recipe.strArea} cuisine</p>
+          <div className="detail-actions">
+            <FavoriteButton id={recipe.idMeal} big />
+          </div>
         </div>
       </div>
 

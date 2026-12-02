@@ -1,27 +1,62 @@
 import { useState, useEffect } from "react";
-import { getPopularRecipes } from "../api";
+import { Link } from "react-router-dom";
+import { getPopularRecipes, getRecipeOfTheDay } from "../api";
 import RecipeCard from "../components/RecipeCard";
-import { data } from "react-router-dom";
 
 function Home() {
-    const [recipes, setRecipes] = useState({});
-    const [loading, setLoading] = useState(true);
+  const [recipes, setRecipes] = useState([]);
+  const [recipeOfDay, setRecipeOfDay] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        getPopularRecipes().then((data) =>{
-            setRecipes(data);
-            setLoading(false);
-        });
+  useEffect(() => {
+    getRecipeOfTheDay().then((recipe) => setRecipeOfDay(recipe));
 
-    },[]);
+    getPopularRecipes().then((data) => {
+      setRecipes(data);
+      setLoading(false);
+    });
+  }, []);
 
-    return (
-        <div className="container">
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-inner">
+          <div>
+            <h1>What should I cook today?</h1>
+            <p>
+              Search hundreds of recipes by dish name or by the ingredients in
+              your fridge, save your favourites and add your own recipes.
+            </p>
+
+            {recipeOfDay && (
+              <>
+                <p>
+                  <strong>Recipe of the day:</strong> {recipeOfDay.strMeal}
+                </p>
+                <div className="hero-buttons">
+                  <Link to={`/recipe/${recipeOfDay.idMeal}`} className="btn">
+                    See today's recipe
+                  </Link>
+                  <Link to="/add" className="btn btn-ghost">
+                    Add your recipe
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
+
+          {recipeOfDay && (
+            <img className="plate" src={recipeOfDay.strMealThumb} alt={recipeOfDay.strMeal} />
+          )}
+        </div>
+      </section>
+
+      <section className="container">
         <div className="section-head">
           <h2>Popular recipes</h2>
           <span>{recipes.length} recipes</span>
         </div>
-  
+
         {loading ? (
           <p>Loading recipes...</p>
         ) : (
@@ -31,8 +66,9 @@ function Home() {
             ))}
           </div>
         )}
-      </div>
-    );
+      </section>
+    </>
+  );
 }
 
 export default Home;

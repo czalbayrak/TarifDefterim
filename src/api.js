@@ -36,6 +36,21 @@ export async function getPopularRecipes() {
     .filter((meal) => meal !== undefined);
 }
 
+export async function getRecipeOfTheDay() {
+  const today = new Date().toDateString();
+  const saved = JSON.parse(localStorage.getItem("recipeOfTheDay"));
+
+  if (saved && saved.date === today) {
+    return saved.recipe;
+  }
+
+  const res = await fetch(`${BASE_URL}/random.php`);
+  const data = await res.json();
+  const recipe = data.meals[0];
+  localStorage.setItem("recipeOfTheDay", JSON.stringify({ date: today, recipe }));
+  return recipe;
+}
+
 export function getIngredients(recipe) {
   const list = [];
   for (let i = 1; i <= 20; i++) {

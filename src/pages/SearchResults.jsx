@@ -4,6 +4,8 @@ import { searchRecipes, searchByIngredient, getRecipesByCategory } from "../api"
 import RecipeCard from "../components/RecipeCard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
+import Loading from "../components/Loading";
+import EmptyState from "../components/EmptyState";
 
 function SearchResults() {
   const [searchParams] = useSearchParams();
@@ -13,9 +15,11 @@ function SearchResults() {
 
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     setLoading(true);
+    setError(false);
 
     let request;
     if (category) {
@@ -26,10 +30,10 @@ function SearchResults() {
       request = searchRecipes(text);
     }
 
-    request.then((data) => {
-      setRecipes(data);
-      setLoading(false);
-    });
+    request
+      .then((data) => setRecipes(data))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
   }, [text, type, category]);
 
   const title = category ? category : `Results for "${text}"`;
@@ -47,12 +51,19 @@ function SearchResults() {
       </div>
 
       {loading ? (
-        <p>Loading recipes...</p>
+        <Loading text="Searching recipes..." />
+      ) : error ? (
+        <EmptyState
+          title="Something went wrong"
+          message="We couldn't load the recipes. Please check your internet connection and try again."
+        />
       ) : recipes.length === 0 ? (
-        <div className="empty">
-          <h3>No recipes found</h3>
-          <p>Try another word, search by ingredient or choose a category.</p>
-        </div>
+        <EmptyState
+          title="No recipes found"
+          message="Try another word, search by ingredient or choose a category."
+          linkText="Back to home"
+          linkTo="/"
+        />
       ) : (
         <div className="grid">
           {recipes.map((recipe) => (

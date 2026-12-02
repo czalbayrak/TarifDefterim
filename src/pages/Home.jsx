@@ -1,22 +1,29 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getPopularRecipes, getRecipeOfTheDay } from "../api";
+import { useApp } from "../AppContext";
 import RecipeCard from "../components/RecipeCard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
+import Loading from "../components/Loading";
+import EmptyState from "../components/EmptyState";
 
 function Home() {
+  const { myRecipes } = useApp();
   const [recipes, setRecipes] = useState([]);
   const [recipeOfDay, setRecipeOfDay] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    getRecipeOfTheDay().then((recipe) => setRecipeOfDay(recipe));
+    getRecipeOfTheDay()
+      .then((recipe) => setRecipeOfDay(recipe))
+      .catch(() => setRecipeOfDay(null));
 
-    getPopularRecipes().then((data) => {
-      setRecipes(data);
-      setLoading(false);
-    });
+    getPopularRecipes()
+      .then((data) => setRecipes(data))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -67,7 +74,12 @@ function Home() {
         </div>
 
         {loading ? (
-          <p>Loading recipes...</p>
+          <Loading text="Loading recipes..." />
+        ) : error ? (
+          <EmptyState
+            title="Something went wrong"
+            message="We couldn't load the recipes. Please check your internet connection and try again."
+          />
         ) : (
           <div className="grid">
             {recipes.map((recipe) => (
@@ -76,6 +88,20 @@ function Home() {
           </div>
         )}
       </section>
+
+      {myRecipes.length > 0 && (
+        <section className="container">
+          <div className="section-head">
+            <h2>My recipes</h2>
+            <span>{myRecipes.length} recipes</span>
+          </div>
+          <div className="grid">
+            {myRecipes.map((recipe) => (
+              <RecipeCard key={recipe.idMeal} recipe={recipe} />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

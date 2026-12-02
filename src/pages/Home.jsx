@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getPopularRecipes, getRecipeOfTheDay } from "../api";
 import RecipeCard from "../components/RecipeCard";
+import SearchBar from "../components/SearchBar";
+import CategoryFilter from "../components/CategoryFilter";
 
 function Home() {
   const [recipes, setRecipes] = useState([]);
@@ -50,6 +52,13 @@ function Home() {
           )}
         </div>
       </section>
+
+      <div className="tools-wrap">
+        <div className="tools">
+          <SearchBar />
+          <CategoryFilter />
+        </div>
+      </div>
 
       <section className="container">
         <div className="section-head">

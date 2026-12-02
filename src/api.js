@@ -51,6 +51,27 @@ export async function getRecipeOfTheDay() {
   return recipe;
 }
 
+export async function searchByIngredient(ingredient) {
+  const res = await fetch(`${BASE_URL}/filter.php?i=${ingredient}`);
+  const data = await res.json();
+  return data.meals || [];
+}
+
+const SHOWN_CATEGORIES = ["Chicken", "Beef", "Pasta", "Seafood", "Vegetarian", "Breakfast", "Dessert"];
+
+export async function getCategories() {
+  const res = await fetch(`${BASE_URL}/categories.php`);
+  const data = await res.json();
+  const names = data.categories.map((c) => c.strCategory);
+  return SHOWN_CATEGORIES.filter((name) => names.includes(name));
+}
+
+export async function getRecipesByCategory(category) {
+  const res = await fetch(`${BASE_URL}/filter.php?c=${category}`);
+  const data = await res.json();
+  return data.meals || [];
+}
+
 export function getIngredients(recipe) {
   const list = [];
   for (let i = 1; i <= 20; i++) {

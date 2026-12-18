@@ -1,10 +1,13 @@
 # TarifDefterim 🍽️
 
+**GitHub Repository:** https://github.com/czalbayrak/TarifDefterim
+
 **TarifDefterim** is a recipe discovery and sharing web application built with React.
 Users can search recipes by dish name or by ingredient, browse categories, save their favourite
 recipes and add their own recipes to a personal notebook.
 
 Web Programming – 2026 · Final Project
+
 Cahide Zeynep Albayrak – 230408025
 
 ---
